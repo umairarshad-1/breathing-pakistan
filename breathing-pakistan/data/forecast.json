@@ -1,0 +1,25 @@
+{
+  "forecast": [
+    { "year": 2018, "Lahore": 254, "Karachi": 134, "Islamabad": 98, "Pakistan_Avg": 178, "WHO_Safe": 15 },
+    { "year": 2019, "Lahore": 267, "Karachi": 141, "Islamabad": 105, "Pakistan_Avg": 186, "WHO_Safe": 15 },
+    { "year": 2020, "Lahore": 241, "Karachi": 128, "Islamabad": 97, "Pakistan_Avg": 174, "WHO_Safe": 15 },
+    { "year": 2021, "Lahore": 271, "Karachi": 147, "Islamabad": 112, "Pakistan_Avg": 191, "WHO_Safe": 15 },
+    { "year": 2022, "Lahore": 279, "Karachi": 151, "Islamabad": 115, "Pakistan_Avg": 197, "WHO_Safe": 15 },
+    { "year": 2023, "Lahore": 284, "Karachi": 156, "Islamabad": 118, "Pakistan_Avg": 203, "WHO_Safe": 15 },
+    { "year": 2024, "Lahore": 291, "Karachi": 161, "Islamabad": 122, "Pakistan_Avg": 209, "WHO_Safe": 15, "projected": true },
+    { "year": 2025, "Lahore": 298, "Karachi": 167, "Islamabad": 127, "Pakistan_Avg": 215, "WHO_Safe": 15, "projected": true },
+    { "year": 2026, "Lahore": 304, "Karachi": 172, "Islamabad": 131, "Pakistan_Avg": 221, "WHO_Safe": 15, "projected": true },
+    { "year": 2027, "Lahore": 311, "Karachi": 178, "Islamabad": 136, "Pakistan_Avg": 228, "WHO_Safe": 15, "projected": true },
+    { "year": 2028, "Lahore": 318, "Karachi": 184, "Islamabad": 141, "Pakistan_Avg": 234, "WHO_Safe": 15, "projected": true },
+    { "year": 2029, "Lahore": 325, "Karachi": 191, "Islamabad": 147, "Pakistan_Avg": 241, "WHO_Safe": 15, "projected": true },
+    { "year": 2030, "Lahore": 334, "Karachi": 198, "Islamabad": 153, "Pakistan_Avg": 249, "WHO_Safe": 15, "projected": true }
+  ],
+  "health_stats": [
+    { "stat": "128,000", "label": "Annual premature deaths", "detail": "attributed to air pollution in Pakistan", "icon": "💀" },
+    { "stat": "76%", "label": "Population exposed", "detail": "to PM2.5 levels exceeding WHO guidelines", "icon": "😷" },
+    { "stat": "4.3 years", "label": "Life expectancy reduction", "detail": "for residents of Lahore due to chronic pollution", "icon": "⏳" },
+    { "stat": "2.1M", "label": "Asthma cases", "detail": "directly linked to outdoor air pollution", "icon": "🫁" },
+    { "stat": "18x", "label": "Above WHO limit", "detail": "Lahore's average PM2.5 exceeds safe limits by 18 times", "icon": "⚠️" },
+    { "stat": "$47B", "label": "Economic impact", "detail": "annual GDP loss from pollution-related health costs", "icon": "💸" }
+  ]
+}

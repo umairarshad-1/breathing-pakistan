@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A data-driven narrative visualization of air pollution across Pakistani cities. Scroll through the invisible crisis." />
+  <title>Breathing Pakistan — A Narrative Visualization of Air Pollution</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollama/3.2.0/scrollama.min.js"></script>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="nav-logo">Breathing Pakistan</div>
+  <ul class="nav-links">
+    <li><a href="#map-section">Map</a></li>
+    <li><a href="#rankings-section">Rankings</a></li>
+    <li><a href="#trends-section">Trends</a></li>
+    <li><a href="#causes-section">Causes</a></li>
+    <li><a href="#health-section">Health</a></li>
+    <li><a href="#forecast-section">Forecast</a></li>
+  </ul>
+</nav>
+
+<!-- Tooltip (shared across D3 charts) -->
+<div class="d3-tooltip" id="d3-tooltip"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════════════════════════ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">A Data Journalism Project · Pakistan · 2018–2030</p>
+    <h1 class="hero-title">
+      Breathing
+      <span>Pakistan</span>
+    </h1>
+    <p class="hero-subtitle">A narrative visualization of the invisible crisis choking South Asia's most populous nation</p>
+    <div class="aqi-live-badge">
+      <div class="aqi-dot"></div>
+      <span>LAHORE AQI RIGHT NOW</span>
+      <span class="aqi-number" id="hero-aqi-counter">284</span>
+      <span>— Very Unhealthy</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 2 — MAP
+═══════════════════════════════════════════════════════ -->
+<section id="map-section">
+  <div class="container">
+    <p class="section-label fade-in-up">Section 01 — Geography of Smog</p>
+    <h2 class="section-heading fade-in-up">Where the Air Fails Us</h2>
+    <p class="section-subtext fade-in-up">
+      Every colored circle represents a city drowning in particulate matter. The deeper the red, the more toxic the air its residents breathe every single day.
+    </p>
+
+    <div class="map-layout" style="margin-top: 40px;">
+      <div>
+        <div id="pakistan-map"></div>
+        <div class="aqi-legend" style="margin-top: 16px;">
+          <div class="legend-item"><div class="legend-dot" style="background:#00e400"></div>Good (0–50)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#ffff00"></div>Moderate (51–100)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#ff7e00"></div>Unhealthy-Sensitive (101–150)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#ff0000"></div>Unhealthy (151–200)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#8b0000"></div>Very Unhealthy (201–300)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#4b0082"></div>Hazardous (301+)</div>
+        </div>
+      </div>
+
+      <div class="map-sidebar" id="city-sidebar">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 3 — BAR CHART RACE
+═══════════════════════════════════════════════════════ -->
+<section id="rankings-section">
+  <div class="container">
+    <p class="section-label fade-in-up">Section 02 — Ranked & Relentless</p>
+    <h2 class="section-heading fade-in-up">The Most Polluted Cities</h2>
+    <p class="section-subtext fade-in-up">
+      Year after year, the same cities dominate the rankings. Watch how air quality has shifted — or worsened — across Pakistan's urban centres.
+    </p>
+
+    <div class="chart-controls">
+      <div>
+        <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;">Year</div>
+        <div class="year-display" id="year-display">2018</div>
+      </div>
+      <input type="range" class="year-slider" id="year-slider" min="2018" max="2023" step="1" value="2018" />
+      <button class="play-btn" id="play-btn">▶ Play</button>
+    </div>
+
+    <div id="bar-chart-container" class="fade-in-up"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 4 — SEASONAL TRENDS
+═══════════════════════════════════════════════════════ -->
+<section id="trends-section">
+  <div class="container">
+    <p class="section-label fade-in-up">Section 03 — The Seasonal Surge</p>
+    <h2 class="section-heading fade-in-up">Winter's Deadly Smog</h2>
+    <p class="section-subtext fade-in-up">
+      Each October, Pakistan braces for smog season. Cold air traps pollutants near ground level while crop burning in Punjab ignites the crisis.
+    </p>
+
+    <div class="city-filter-pills" id="city-pills">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="line-chart-container" class="fade-in-up"></div>
+
+    <div class="smog-callout">
+      <strong>⚠️ Smog Season:</strong> October through January marks Pakistan's worst pollution period. In 2023, Lahore recorded 16 consecutive days above AQI 300 — classified as "Hazardous." Schools closed. Hospitals overflowed.
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 5 — CAUSES
+═══════════════════════════════════════════════════════ -->
+<section id="causes-section">
+  <div class="container">
+    <p class="section-label fade-in-up">Section 04 — Sources of the Crisis</p>
+    <h2 class="section-heading fade-in-up">What's Poisoning the Air?</h2>
+
+    <div class="causes-layout" style="margin-top: 40px;">
+      <div id="bubble-chart-container" class="fade-in-up"></div>
+
+      <div class="cause-list fade-in-up" id="cause-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 6 — HEALTH IMPACTS
+═══════════════════════════════════════════════════════ -->
+<section id="health-section">
+  <div class="container">
+    <p class="section-label fade-in-up">Section 05 — The Human Cost</p>
+    <h2 class="section-heading fade-in-up">What This Air Does to Bodies</h2>
+    <p class="section-subtext fade-in-up">
+      These numbers are not statistics. They are people — children wheezing through PE class, elderly residents hospitalised, workers whose lungs age twice as fast.
+    </p>
+
+    <div class="health-grid" id="health-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="who-banner fade-in-up" style="margin-top: 40px;">
+      <div class="who-icon">🌍</div>
+      <div class="who-text">
+        <p><strong>WHO Safe Limit: 15 µg/m³ (annual PM2.5)</strong> — Pakistan's national average exceeds this by over <strong style="color:var(--pollution-red)">9 times</strong>. Lahore exceeds it by <strong style="color:var(--pollution-red)">18 times</strong>. The World Health Organization sets this as the threshold beyond which long-term exposure causes significant cardiovascular and respiratory disease.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 7 — FORECAST
+═══════════════════════════════════════════════════════ -->
+<section id="forecast-section">
+  <div class="container">
+    <p class="section-label fade-in-up">Section 06 — Looking Ahead</p>
+    <h2 class="section-heading fade-in-up">2030: A Warning</h2>
+    <p class="section-subtext fade-in-up">
+      Without intervention, Pakistan's trajectory is alarming. These projections model current trends forward — not a certainty, but a very real possibility.
+    </p>
+
+    <div class="warning-strip fade-in-up">
+      <span>⚠</span>
+      Projections based on 2018–2023 trend analysis — assuming no major policy change
+    </div>
+
+    <div id="forecast-chart-container" class="fade-in-up"></div>
+
+    <div class="scenario-cards fade-in-up">
+      <div class="scenario-card bad">
+        <div class="scenario-year">Lahore · 2030</div>
+        <div class="scenario-val">334</div>
+        <p class="scenario-desc">If current vehicle and industrial emission trends continue unchecked.</p>
+      </div>
+      <div class="scenario-card worse">
+        <div class="scenario-year">Pakistan Avg · 2030</div>
+        <div class="scenario-val">249</div>
+        <p class="scenario-desc">National average AQI projected to cross the "Very Unhealthy" threshold permanently.</p>
+      </div>
+      <div class="scenario-card action">
+        <div class="scenario-year">With Action · 2030</div>
+        <div class="scenario-val">80</div>
+        <p class="scenario-desc">Achievable with EV policy, crop burning ban, and industrial emission controls.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 8 — ENDING
+═══════════════════════════════════════════════════════ -->
+<section id="ending-section">
+  <div class="ending-content">
+    <blockquote class="ending-quote fade-in-up">
+      "What kind of future are we <em>breathing</em> toward?"
+    </blockquote>
+    <p class="ending-stat fade-in-up">
+      128,000 Pakistanis die annually from air pollution · That's 350 people every single day
+    </p>
+    <a href="#hero" class="restart-btn fade-in-up">
+      ↺ Explore The Data Again
+    </a>
+  </div>
+</section>
+
+<!-- Scripts -->
+<script src="sections/hero.js"></script>
+<script src="sections/map.js"></script>
+<script src="sections/trends.js"></script>
+<script src="sections/causes.js"></script>
+<script src="sections/forecast.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

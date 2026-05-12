@@ -1,0 +1,24 @@
+{
+  "monthly": [
+    { "month": "Jan", "monthNum": 1, "Lahore": 312, "Karachi": 167, "Islamabad": 134, "Peshawar": 218, "Faisalabad": 267, "Multan": 278 },
+    { "month": "Feb", "monthNum": 2, "Lahore": 289, "Karachi": 152, "Islamabad": 121, "Peshawar": 201, "Faisalabad": 248, "Multan": 261 },
+    { "month": "Mar", "monthNum": 3, "Lahore": 241, "Karachi": 134, "Islamabad": 108, "Peshawar": 178, "Faisalabad": 214, "Multan": 228 },
+    { "month": "Apr", "monthNum": 4, "Lahore": 198, "Karachi": 118, "Islamabad": 89, "Peshawar": 154, "Faisalabad": 187, "Multan": 196 },
+    { "month": "May", "monthNum": 5, "Lahore": 167, "Karachi": 104, "Islamabad": 74, "Peshawar": 138, "Faisalabad": 161, "Multan": 172 },
+    { "month": "Jun", "monthNum": 6, "Lahore": 143, "Karachi": 97, "Islamabad": 62, "Peshawar": 119, "Faisalabad": 138, "Multan": 147 },
+    { "month": "Jul", "monthNum": 7, "Lahore": 128, "Karachi": 89, "Islamabad": 54, "Peshawar": 107, "Faisalabad": 122, "Multan": 131 },
+    { "month": "Aug", "monthNum": 8, "Lahore": 134, "Karachi": 93, "Islamabad": 58, "Peshawar": 112, "Faisalabad": 129, "Multan": 138 },
+    { "month": "Sep", "monthNum": 9, "Lahore": 178, "Karachi": 108, "Islamabad": 79, "Peshawar": 147, "Faisalabad": 167, "Multan": 178 },
+    { "month": "Oct", "monthNum": 10, "Lahore": 234, "Karachi": 138, "Islamabad": 107, "Peshawar": 187, "Faisalabad": 218, "Multan": 229 },
+    { "month": "Nov", "monthNum": 11, "Lahore": 298, "Karachi": 159, "Islamabad": 128, "Peshawar": 208, "Faisalabad": 254, "Multan": 267 },
+    { "month": "Dec", "monthNum": 12, "Lahore": 321, "Karachi": 172, "Islamabad": 141, "Peshawar": 224, "Faisalabad": 273, "Multan": 289 }
+  ],
+  "causes": [
+    { "name": "Vehicle Emissions", "value": 34, "color": "#FF6B35", "icon": "🚗", "description": "Over 25 million registered vehicles emit toxic PM2.5, NOx, and hydrocarbons daily in Pakistani cities." },
+    { "name": "Industrial Pollution", "value": 28, "color": "#E63946", "icon": "🏭", "description": "Brick kilns, textile factories, and steel mills release sulfur dioxide and particulate matter without adequate filtration." },
+    { "name": "Crop Burning", "value": 19, "color": "#F4A261", "icon": "🌾", "description": "Post-harvest stubble burning in Punjab contributes catastrophically to seasonal smog events in October-November." },
+    { "name": "Construction Dust", "value": 10, "color": "#E9C46A", "icon": "🏗️", "description": "Rapid urban expansion creates vast dust clouds from unpaved roads, demolition, and construction sites." },
+    { "name": "Domestic Burning", "value": 6, "color": "#A8DADC", "icon": "🔥", "description": "Burning of wood, coal, and solid waste for cooking and heating in low-income areas adds significantly to indoor and outdoor pollution." },
+    { "name": "Natural Dust", "value": 3, "color": "#B7B7A4", "icon": "💨", "description": "Desert dust storms from the Thar Desert and regional dust transport from Afghanistan and Iran." }
+  ]
+}
